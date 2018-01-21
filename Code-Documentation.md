@@ -129,7 +129,7 @@ There are following set of scripts in the repository:
 
 ## Travis
 
-We use [travis](https://travis-ci.org/) for automating scripts for testing data,
+We use [travis](https://travis-ci.org/) to automate scripts for testing data,
 generating ensemble files weekly, building visualizations etc. This section
 documents the travis build process and related triggers used in this repo.
 
