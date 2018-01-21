@@ -62,7 +62,7 @@ There are following set of scripts in the repository:
    
    ```bash
    npm install # Install JS dependencies for tests
-   npm run test-data
+   npm run test
    ```
 
 2. Score generation
