@@ -149,7 +149,7 @@ triggered which does the following:
 
 Other than user commits, there are two more triggers for build process.
 
-1. A cron job scheduled at 17:00 Mondays. This triggers ensemble file creation
+1. A cron job scheduled at 18:00 on Mondays. This triggers ensemble file creation
    process.
 2. `xpull` requests from
    [reichlab/2017-2018-cdc-flu-contest](http://github.com/reichlab/2017-2018-cdc-flu-contest).
