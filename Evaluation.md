@@ -25,7 +25,7 @@ repeatedly:
 5. Weighted influenza-like illness index, `wili%`, is the metric used in the
    time series. It is defined as the percentage of outpatient doctor visits for
    influenza-like illness, weighed by state population. [This
-   page](https://www.cdc.gov/flu/weekly/overview.htm) on CDC describes it in
+   page](https://www.cdc.gov/flu/weekly/overview.htm) on CDC.gov describes it in
    more details.
 
 ## Targets
@@ -39,9 +39,10 @@ At each time point, every model provides predictions for the following 7 targets
 4. 4 week ahead wili% value.
 5. Peak week. The epiweek with the maximum wili% in the season.
 6. Peak wili%. The wili% value at the peak week.
-7. Onset week. The week when the onset happens in the season. An onset for a
-   given season is derived using a baseline value set by the CDC for that season
-   and region. If TODO
+7. Onset week. An onset week for a given season is derived using a baseline
+   wili% value set by the CDC for that season and region. It is defined as the
+   first of the first 3 consecutive weeks with wili% equaling or exceeding the
+   baseline.
 
 ## Truth
 
