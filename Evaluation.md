@@ -16,9 +16,9 @@ repeatedly:
    or 53, a season can also have either 52 or 53 epiweeks (e.g. season 2014-2015
    has 53 weeks since year 2014 has 53 MMWR weeks).
 3. A `target` is something that models try to predict at each time step. Targets
-   which specify properties of a season, like when is the peak week are
-   `seasonal` targets. On the other hand, targets like _n weeks ahead_ are
-   `weekly` targets.
+   which specify properties of a season, like the peak week are `seasonal`
+   targets. On the other hand, targets like _n weeks ahead_ are `weekly`
+   targets.
 4. There are 11 geographical `regions`. 10 identifying the [10 HHS
    regions](https://www.hhs.gov/about/agencies/iea/regional-offices/index.html)
    and 1 for the complete nation.
@@ -28,9 +28,9 @@ repeatedly:
    page](https://www.cdc.gov/flu/weekly/overview.htm) on CDC.gov describes it in
    more details.
 
-## Targets
+# Targets
 
-At each time point, every model provides predictions for the following 7 targets
+At each time point, each model provides predictions for the following 7 targets
 (for each of the 11 regions):
 
 1. 1 week ahead wili% value.
@@ -44,16 +44,18 @@ At each time point, every model provides predictions for the following 7 targets
    first of the first 3 consecutive weeks with wili% equaling or exceeding the
    baseline.
 
-## Truth
+# Truth
 
-Since the values of wili% are revised as a season progress. The final wili% at
-epiweek 201802 (say) might not be equal to the wili% value for the same epiweek
-when queried at that time. Both the seasonal _and_ the weekly targets might vary
-during a live (one whose wili% values are not settled) season.
+True values for all the targets, regions are derived using the weekly values of
+wili% for that season. Since the wili% values are revised as a season progress.
+The final wili% at epiweek 201802 (say) might not be equal to the wili% value
+for the same epiweek when queried at a different time. Both the seasonal _and_
+the weekly targets may vary during a live (one whose wili% values are not
+settled) season.
 
 > [Delphi Epidata API](https://github.com/cmu-delphi/delphi-epidata) provides
-> ways to collect both the final wili% data and the (unsettled) data observed at
-> a certain time in season.
+> ways to collect both the final wili% data and the (unsettled) data as observed
+> at a certain time in season.
 
 Some other subtleties related to seasonal targets follow:
 
@@ -66,41 +68,59 @@ Some other subtleties related to seasonal targets follow:
    changing.
 4. Onset week can also be null for the whole season.
 
-## Scores
+# Scoring
 
-Due to the differences in targets and their true values, there are multiple ways
+Due to the variety in targets and the values they allow, there are multiple ways
 to score a target prediction. As of now, there are the following 3 places where
 scores are calculated and displayed for the models involved in this project:
 
-1. Scoring the training data for weight estimation.
+1. Training data scores for weight estimation.
 2. Scores shown up on the visualizer at http://flusightnetworks.io
 3. CDC [FluSight project](https://predict.phiresearchlab.org/) where live models
    are submitted.
-   
-Among these, the 1st mimicks the scoring used in 3rd so we only describe the
-first two. For each target, a model provides both a probability distribution and
-a point value corresponding to the bin with maximum probability. Therefore,
-there are two scores we calculate:
 
-1. Log score. Natural log of probability assigned to the true bin. Higher is
-   better.
-2. Absolute error. Absolute error between the model's point estimate and the
-   truth value. Lower is better.
+Among these, 1st mimicks the scoring method used in 3rd so we only describe the
+first two.
 
-### 1. Training data scoring
+## Scoring metrics
+For each target, a model provides both a probability distribution and a point
+value corresponding to the bin with maximum probability. Therefore, we calculate
+the following two metrics, one based on point value and other on the
+distribution:
 
-Models in `./model-forecasts/component-models` and
-`./model-forecasts/cv-ensemble-models` are scored using _multivalue_ and
-_multibin_ log scoring rule.
+### 1. Absolute error
+This is the absolute of error between the model's point estimate and the truth
+value. Lower is better.
 
-**multivalue** means that multiple truth values are allowed and the log score is
-the natural log of the _sum_ of probabilities assigned to _each_ true value. For
-example, if there are two peak weeks with wili values 3.2 and 5.3 respectively,
-a model providing a bin distribution such that bin [3.2, 3.3) has probability
-0.2 and bin [5.3, 5.4) has probability 0.001 will have log score of
-`Math.log(0.2 + 0.001) = -1.6044503709230613**
+### 2. Log score (single bin)
+Natural log of probability assigned to the true bin. Higher is better.
 
-**multibin** means that multiple bins around the truth are considered for
+As an example, if (for wili% based target) the bins were the following:
+
+```js
+...
+[2.0, 2.1) 0.00
+[2.1, 2.2) 0.00
+[2.2, 2.3) 0.02
+[2.3, 2.4) 0.10 // The true bin
+[2.4, 2.5) 0.20
+[2.5, 2.6) 0.08
+[2.6, 2.7) 0.01
+...
+```
+
+The single bin log score will be `Math.log(0.10) = -2.3025850929940455`. Since
+we take a mean of log scores over many weeks for evaluating a model, we clip
+`Math.log(0)` to `-999` instead of its real value (`-Infinity`) so that a model
+is not penalized heavily. This also helps in model comparison for cases where
+the difference between two models is only in the number of infinities they
+produce.
+
+### 3. Log score (multi bin)
+This is calculated by finding the natural log of probability assigned to the
+true _and_ a few neighbouring bins. Higher is better.
+
+**multi bin** means that multiple bins around the truth are considered for
 scoring instead of just one bin. As an example, consider the truth is 2.3 and
 the bins (around the truth) with probabilities are:
 
@@ -128,12 +148,31 @@ We use a window of 5 bins (total of 11 bins) for wili% targets (peak wili and
 week ahead targets) and a window of 1 bin (total 3 bins) for week targets (onset
 and peak wk).
 
+As in the case of single bin log score, here also we clip the value of
+`Math.log(0)` to `-999` (instead of going all the way back to `-Infinity`).
+
+## 1. Training data scoring
+
+Models in `./model-forecasts/component-models` and
+`./model-forecasts/cv-ensemble-models` are scored using _multivalue_ and
+_multibin_ log scoring rule.
+
+**multivalue** means that multiple truth values are allowed and the log score is
+the natural log of the _sum_ of probabilities assigned to _each_ true bin. For
+example, if there are two peak weeks with wili values 3.2 and 5.3 respectively,
+a model providing a bin distribution such that bin [3.2, 3.3) has probability
+0.2 and bin [5.3, 5.4) has probability 0.001 will have log score of
+`Math.log(0.2 + 0.001) = -1.6044503709230613**
+
+**multibin** refers to using multiple bins around the true bin(s) for scoring as
+described [here](#3-log-score-multi-bin).
+
 The script to generate these scores is in `./scripts/generate-scores.js` which
 uses true data as available _at the time_ the predictions were made from the
 file `./scores/target-multivals.csv`. The generated scores are in
 `./scores/scores.csv`.
 
-### 2. Visualizer scoring
+## 2. Visualizer scoring
 
 Scoring used in the [visualizer](http://flusightnetworks.io) uses the package
 [flusight-csv-tools](https://github.com/reichlab/flusight-csv-tools) for
@@ -142,4 +181,4 @@ collecting truth and scoring models.
 The scores shown here differ from the above scheme in the following ways:
 1. The truth matched against is based on the latest revision of data (not the
    data observed at the time of prediction).
-2. Scores as calculated using _single bin_ and _single value_.
+2. Scores as calculated using _single true value_.
