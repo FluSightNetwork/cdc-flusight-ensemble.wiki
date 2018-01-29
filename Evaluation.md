@@ -179,6 +179,6 @@ Scoring used in the [visualizer](http://flusightnetworks.io) uses the package
 collecting truth and scoring models.
 
 The scores shown here differ from the above scheme in the following ways:
-1. The truth matched against is based on the latest revision of data (not the
-   data observed at the time of prediction).
+1. The truth is based on the latest revision of data (not the data observed at
+   the time of prediction).
 2. Scores as calculated using _single true value_.
