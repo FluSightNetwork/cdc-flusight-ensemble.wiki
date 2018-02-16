@@ -162,7 +162,7 @@ the natural log of the _sum_ of probabilities assigned to _each_ true bin. For
 example, if there are two peak weeks with wili values 3.2 and 5.3 respectively,
 a model providing a bin distribution such that bin [3.2, 3.3) has probability
 0.2 and bin [5.3, 5.4) has probability 0.001 will have log score of
-`Math.log(0.2 + 0.001) = -1.6044503709230613**
+`Math.log(0.2 + 0.001) = -1.6044503709230613`
 
 **multibin** refers to using multiple bins around the true bin(s) for scoring as
 described [here](#3-log-score-multi-bin).
