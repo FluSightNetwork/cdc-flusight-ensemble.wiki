@@ -47,9 +47,12 @@ At each time point, each model provides predictions for the following 7 targets
 # Truth
 
 True values for all the targets, regions are derived using the weekly values of
-wili% for that season. Since the wili% values are revised as a season progress.
-The final wili% at epiweek 201802 (say) might not be equal to the wili% value
-for the same epiweek when queried at a different time. Both the seasonal _and_
+wili% for that season. Since the wili% values are revised as a season progress,
+the final wili% at epiweek 201802 (say) might not be equal to the wili% value
+for the same epiweek when queried at a different time. wili% for time t as noted
+at time t is called lag 0 value. At time t + 1, we get lag 0 value for time t +
+1 and lag 1 value for t. The truth value with highest lag is the latest updated
+truth and is considered final after around a lag of 52. Both the seasonal _and_
 the weekly targets may vary during a live (one whose wili% values are not
 settled) season.
 
