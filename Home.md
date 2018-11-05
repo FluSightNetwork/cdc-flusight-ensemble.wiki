@@ -5,3 +5,4 @@ Welcome to the cdc-flusight-ensemble wiki!
 - Documentation for the source code is in the wiki page [[Code Documentation]].
 - [[Evaluation]] documents the method used for scoring and evaluating the
   models.
+- Documentation for [[Creating ensemble submission]]
