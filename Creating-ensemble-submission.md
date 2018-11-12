@@ -12,6 +12,6 @@ where *`<CURRENT WEEK>`* is the current EPIWeek as an integer (i.e. 42). This sh
 5. Look at the plots to make sure nothing looks terribly out of alignment.
 6. Commit the plots file and all new ensemble files to your local git repository.
 **Your commit message MUST include: "trigger build"** in lowercase letters (Travis is case-sensitive). i.e. "trigger build week 42".
-7. Push all files to the master branch. Include the words "deploy" in the commit message so that Travis CI rebuilds the visualization.
+7. Push all files to the master branch.
 8. Email the submission file to the CDC. 
 9. Tweet out new forecasts!
