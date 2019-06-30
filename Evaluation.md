@@ -177,11 +177,9 @@ file `./scores/target-multivals.csv`. The generated scores are in
 
 ## 2. Visualizer scoring
 
-Scoring used in the [visualizer](http://flusightnetworks.io) uses the package
+Scoring used in the [visualizer](http://flusightnetwork.io) uses the package
 [flusight-csv-tools](https://github.com/reichlab/flusight-csv-tools) for
 collecting truth and scoring models.
 
-The scores shown here differ from the above scheme in the following ways:
-1. The truth is based on the latest revision of data (not the data observed at
-   the time of prediction).
-2. Scores as calculated using _single true value_.
+The scores shown for current season is based on the latest revision of data (not
+the data observed at the time of prediction).
