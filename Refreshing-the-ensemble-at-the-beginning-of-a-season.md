@@ -11,4 +11,4 @@ This page documents the steps for refreshing the ensemble at the beginning of a 
 * Re-generate scores (see step above) so that the updated ensemble forecasts are now scored as well.
 * Summarize scores and pick one ensemble to submit.
 * Confirm that ensemble weights for all ensemble specifications are saved and stored in GitHub.
-* Wait for the season to start.
+* Wait for the season to start and once it does, use the [[Creating ensemble submission]] guidelines to create weekly submissions.
