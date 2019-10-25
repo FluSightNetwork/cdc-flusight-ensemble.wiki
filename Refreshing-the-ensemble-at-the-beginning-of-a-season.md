@@ -13,4 +13,6 @@ This page documents the steps for refreshing the ensemble at the beginning of a 
 1. Generate leave-one-season-out cross-validation forecast files for all ensemble models using this the set of ensemble models defined above. This will require minor updates to and running of the `scripts/make-cv-ensemble-forecast-files.R` file.
 1. Re-generate scores (see scoring instructions above) so that the updated ensemble forecasts are now scored as well.
 1. Summarize scores and pick one ensemble to submit.
+1. Re-organize the `real-time-ensemble-models` folder to make sure that there is a folder for each model. Also, put last year's files into the `real-time-ensemble-models\archive-20xx-20xx` folder.
+1. Copy the files from last year's `submissions` folder into the `submissions-archive` folder. 
 1. Wait for the season to start and once it does, use the [[Creating ensemble submission]] guidelines to create weekly submissions.
