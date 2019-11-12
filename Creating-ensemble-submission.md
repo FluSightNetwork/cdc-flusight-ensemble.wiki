@@ -7,7 +7,7 @@ Steps for creating and submitting a real-time ensemble forecast. This set of ste
 ```
 Rscript ./scripts/make-real-time-ensemble-forecast-file.R <CURRENT WEEK>
 ```
-where *`<CURRENT WEEK>`* is the current EPIWeek as an integer (i.e. 42). This should generate a set of all ensemble forecast files, including one that is saved in `model-forecasts/submissions/target-based-weights`, and a multi-page PDF file with plots in the `model-forecasts/submissions/target-based-weights/plots/` folder.
+where *`<CURRENT WEEK>`* is the current EPIWeek as an integer (i.e. 42). This should generate a set of all ensemble forecast files, including one that is saved in `model-forecasts/submissions/target-type-based-weights`, and a multi-page PDF file with plots in the `model-forecasts/submissions/target-type-based-weights/plots/` folder.
 
 5. Look at the plots to make sure nothing looks terribly out of alignment.
 6. Commit the plots file and all new ensemble files to your local git repository.
