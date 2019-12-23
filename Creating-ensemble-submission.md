@@ -9,7 +9,6 @@ Steps for creating and submitting a real-time ensemble forecast. This set of ste
 Rscript ./scripts/make-real-time-ensemble-forecast-file.R <CURRENT WEEK>
 ```
 where *`<CURRENT WEEK>`* is the current EPIWeek as an integer (i.e. 42). This should generate a set of all ensemble forecast files, including one that is saved in `model-forecasts/submissions/target-type-based-weights`, and a multi-page PDF file with plots in the `model-forecasts/submissions/target-type-based-weights/plots/` folder.
-
 1. Look at the plots to make sure nothing looks terribly out of alignment.
 1. Commit the plots file and all new ensemble files to your local git repository.
 **Your commit message MUST include: "trigger build"** in lowercase letters (Travis is case-sensitive). i.e. "trigger build week 42".
